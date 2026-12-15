@@ -5,52 +5,19 @@
 % bottoms) and show why it is the dividing line between optimization
 % problems that are easy and those that are hard.
 
-\section{Why Convexity Matters for AI}
-\label{sec:ch01-why}
-
-In Machine learning, training a model means minimizing a \emph{loss} $L(\vect{\theta})$, a
-single number that measures how badly the model with parameters
-$\vect{\theta} \in \R^d$ fits the data. The graph of $L$ is often called
-the \emph{loss landscape}: a surface over parameter space whose valleys
-are good models. Gradient descent explores this landscape the way a hiker
-in fog would, by feeling the slope underfoot and stepping downhill. That
-strategy uses only local information, so in general it can stop at the
-bottom of a small dip with a much deeper valley out of sight, and where it
-stops depends on where it started. Convex functions are exactly the ones
-for which this cannot happen. A convex landscape is a single bowl with no
-false bottoms: every local minimum is a global minimum. Under suitable 
-conditions, any point where the slope is zero is optimal, and gradient 
-descent reaches the best model from any starting point. For convex problems we can prove how fast
-training converges, certify that an answer is optimal, and expect the same
-result on every run.
-
-Deep networks give up this guarantee. Their losses are not convex in the
-weights, and their landscapes contain saddle points, plateaus, and many
-distinct minima. Convexity still matters for them, in three ways. First,
-the losses themselves, such as squared error and cross-entropy, are convex
-in the model's \emph{outputs}; the nonconvexity comes from the network that
-produces those outputs, and seeing this split tells us where the
-difficulty lies. Second, near a good minimum a smooth loss looks like a
-convex bowl, so convex analysis explains how training behaves in its final
-phase and guides choices such as the learning rate. Third, many standard
-techniques, including careful initialization, momentum, adaptive step
-sizes, and normalization layers, can be understood as ways of making a
-nonconvex landscape behave more like a convex one. Convex functions are
-the benchmark against which every harder problem is measured, and this
-chapter builds the intuition for recognizing them.
-
-\begin{aibox}
-  Linear regression, logistic regression, and support vector machines
-  (SVMs)~\cite{cortes1995svm} lead to convex optimization problems under
-  their standard formulations. For convex objectives, every local minimum
-  is global. With appropriate optimization methods and conditions, we can
-  therefore find globally optimal solutions without worrying about
-  suboptimal local minima. Deep neural networks generally lack this
-  guarantee.
-\end{aibox}
-
 \section{Functions You Will See Everywhere in AI}
 \label{sec:ch01-ai-functions}
+
+Almost everything in AI is a function. A trained model is a function that
+maps an input, such as an image, a sentence, or a row of measurements, to
+an output, such as a label, a probability, or the next word. Training is
+the search for a good function among a large family of candidates, indexed
+by parameters $\vect{\theta}$. The quality of each candidate is itself
+measured by a function, the loss, which assigns a single number to every
+choice of parameters. To understand how models are built, trained, and
+why they sometimes fail, we therefore need to know the functions they are
+made of and how those functions behave: where they increase or decrease,
+where they bend, and where they attain their smallest values.
 
 A neural network is assembled from a small number of building blocks.
 Most of the work is done by linear maps, which multiply inputs by weights
@@ -356,6 +323,50 @@ softmax(z)         # about [0.665, 0.245, 0.090]
     \bottomrule
   \end{tabular}
 \end{table}
+
+\section{Why Convexity Matters for AI}
+\label{sec:ch01-why}
+
+In Machine learning, training a model means minimizing a \emph{loss} $L(\vect{\theta})$, a
+single number that measures how badly the model with parameters
+$\vect{\theta} \in \R^d$ fits the data. The graph of $L$ is often called
+the \emph{loss landscape}: a surface over parameter space whose valleys
+are good models. Gradient descent explores this landscape the way a hiker
+in fog would, by feeling the slope underfoot and stepping downhill. That
+strategy uses only local information, so in general it can stop at the
+bottom of a small dip with a much deeper valley out of sight, and where it
+stops depends on where it started. Convex functions are exactly the ones
+for which this cannot happen. A convex landscape is a single bowl with no
+false bottoms: every local minimum is a global minimum. Under suitable 
+conditions, any point where the slope is zero is optimal, and gradient 
+descent reaches the best model from any starting point. For convex problems we can prove how fast
+training converges, certify that an answer is optimal, and expect the same
+result on every run.
+
+Deep networks give up this guarantee. Their losses are not convex in the
+weights, and their landscapes contain saddle points, plateaus, and many
+distinct minima. Convexity still matters for them, in three ways. First,
+the losses themselves, such as squared error and cross-entropy, are convex
+in the model's \emph{outputs}; the nonconvexity comes from the network that
+produces those outputs, and seeing this split tells us where the
+difficulty lies. Second, near a good minimum a smooth loss looks like a
+convex bowl, so convex analysis explains how training behaves in its final
+phase and guides choices such as the learning rate. Third, many standard
+techniques, including careful initialization, momentum, adaptive step
+sizes, and normalization layers, can be understood as ways of making a
+nonconvex landscape behave more like a convex one. Convex functions are
+the benchmark against which every harder problem is measured, and this
+chapter builds the intuition for recognizing them.
+
+\begin{aibox}
+  Linear regression, logistic regression, and support vector machines
+  (SVMs)~\cite{cortes1995svm} lead to convex optimization problems under
+  their standard formulations. For convex objectives, every local minimum
+  is global. With appropriate optimization methods and conditions, we can
+  therefore find globally optimal solutions without worrying about
+  suboptimal local minima. Deep neural networks generally lack this
+  guarantee.
+\end{aibox}
 
 \section{Definition of a Convex Function}
 \label{sec:ch01-definition}
