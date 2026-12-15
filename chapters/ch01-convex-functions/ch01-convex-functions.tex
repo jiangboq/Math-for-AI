@@ -771,11 +771,86 @@ function, and this is where convexity pays off.
   \end{itemize}
 \end{definition}
 
+The two definitions differ only in how far we look.
+\Cref{fig:ch01-minimizers} draws the horizontal line at height
+$f(x^\star)$ in both cases. For a global minimizer, the graph never goes
+below that line anywhere. For a local minimizer, it stays above the line
+inside a window of radius $r$ around $x^\star$, but may go lower outside
+it.
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}
+    \pgfplotsset{
+      mn/.style={
+        width=0.42\textwidth, height=0.34\textwidth,
+        axis lines=middle, axis on top,
+        xlabel={$x$}, x label style={anchor=west},
+        title style={yshift=1.5ex},
+        xtick=\empty, ytick=\empty,
+        xmin=-2.4, xmax=2.4, ymin=-5.5, ymax=6.5,
+        clip=false,
+      },
+    }
+    % (a) global minimizer: the graph never enters the shaded region
+    \begin{axis}[mn, name=glob, title={(a) global minimizer}]
+      \fill[gray!25] (axis cs:-2.4,-5.5) rectangle (axis cs:2.4,-3.514);
+      \node[font=\scriptsize, gray!30!black]
+        at (axis cs:1.2,-4.5) {no graph here};
+      \draw[dashed, thick, green!40!black]
+        (axis cs:-2.4,-3.514) -- (axis cs:2.4,-3.514);
+      \node[anchor=west, font=\footnotesize, green!40!black]
+        at (axis cs:2.4,-3.514) {$f(x^\star)$};
+      \addplot[very thick, blue!60!black, domain=-2.1:2.0, samples=100]
+        {x^4 - 3*x^2 + x};
+      \draw[dotted, green!40!black] (axis cs:-1.301,-3.514)
+        -- (axis cs:-1.301,0);
+      \fill[green!50!black] (axis cs:-1.301,-3.514) circle (2.5pt);
+      \node[anchor=south, font=\footnotesize, green!40!black]
+        at (axis cs:-1.301,0) {$x^\star$};
+    \end{axis}
+    % (b) local minimizer: above the line only inside the window
+    \begin{axis}[mn, at={(glob.east)}, anchor=west, xshift=1.6cm,
+        title={(b) local minimizer}]
+      \fill[orange!12] (axis cs:0.531,-5.5) rectangle (axis cs:1.731,6.5);
+      \fill[gray!25] (axis cs:0.531,-5.5) rectangle (axis cs:1.731,-1.070);
+      \draw[densely dotted, orange!85!black]
+        (axis cs:0.531,-5.5) -- (axis cs:0.531,6.5)
+        (axis cs:1.731,-5.5) -- (axis cs:1.731,6.5);
+      \draw[<->, thick, orange!85!black]
+        (axis cs:1.131,5.4) -- node[above, font=\footnotesize] {$r$}
+        (axis cs:1.731,5.4);
+      \addplot[fill=red!30, draw=none, domain=-1.796:-0.466, samples=60]
+        {x^4 - 3*x^2 + x} -- cycle;
+      \node[font=\scriptsize, red!70!black, align=center]
+        at (axis cs:-1.25,-4.75) {lower points,\\ outside the window};
+      \draw[dashed, thick, orange!85!black]
+        (axis cs:-2.4,-1.070) -- (axis cs:2.4,-1.070);
+      \node[anchor=west, font=\footnotesize, orange!85!black]
+        at (axis cs:2.4,-1.070) {$f(x^\star)$};
+      \addplot[very thick, blue!60!black, domain=-2.1:2.0, samples=100]
+        {x^4 - 3*x^2 + x};
+      \draw[dotted, orange!85!black] (axis cs:1.131,-1.070)
+        -- (axis cs:1.131,0);
+      \fill[orange!85!black] (axis cs:1.131,-1.070) circle (2.5pt);
+      \node[anchor=south east, font=\footnotesize, orange!85!black]
+        at (axis cs:1.131,0) {$x^\star$};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Global versus local minimizers of $f(x) = x^4 - 3x^2 + x$.
+    The dashed line is at height $f(x^\star)$. (a) At the global
+    minimizer, the whole graph lies on or above the line; the gray region
+    below it stays empty. (b) At the local minimizer, the graph lies on or
+    above the line inside the window $|x - x^\star| \le r$ (shaded), but
+    outside the window it dips below (red), so $x^\star$ is not global.}
+  \label{fig:ch01-minimizers}
+\end{figure}
+
 Every global minimizer is local, but not the other way around. The
-function $f(x) = x^4 - 4x^2 + x$ in \Cref{fig:ch01-local-global}(b) has two
-valleys. The bottom of the left one, near $x = -1.47$, is the global
-minimizer, with $f \approx -5.44$. The bottom of the right one, near
-$x = 1.35$, is only a local minimizer, with $f \approx -2.62$. An algorithm
+function $f(x) = x^4 - 3x^2 + x$ in \Cref{fig:ch01-minimizers} has two
+valleys. The bottom of the left one, near $x = -1.30$, is the global
+minimizer, with $f \approx -3.51$. The bottom of the right one, near
+$x = 1.13$, is only a local minimizer, with $f \approx -1.07$. An algorithm
 that walks downhill from $x = 2$ settles in the right valley and has no way
 of knowing that a better one exists. For convex functions this cannot
 happen.
