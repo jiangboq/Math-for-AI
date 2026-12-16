@@ -466,6 +466,110 @@ to $1$, this gives the three facts that make the gradient useful.
     \emph{level curve} $\{\vect{x} : f(\vect{x}) = c\}$, so the gradient is
     perpendicular to the level curves.
 \end{itemize}
+\Cref{fig:ch02-steepest} shows the three cases at one point. Panel (a)
+draws the three directions on a contour plot; panel (b) plots the rate
+$\|\nabla f(\vect{x})\| \cos \alpha$ as the direction turns through a
+full circle, peaking at $\alpha = 0$, bottoming out at $\alpha = \pi$, and
+crossing zero at $\alpha = \pi/2$ and $3\pi/2$.
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}
+    \colorlet{upc}{orange!85!black}
+    \colorlet{downc}{blue!60!black}
+    \colorlet{flatc}{green!45!black}
+    \begin{axis}[
+      name=ct, width=0.47\textwidth,
+      axis lines=middle, axis on top, axis equal image,
+      xmin=-0.5, xmax=2.9, ymin=-0.7, ymax=2.0,
+      xlabel={$x_1$}, ylabel={$x_2$},
+      x label style={anchor=west}, y label style={anchor=south},
+      xtick=\empty, ytick=\empty,
+      title={(a) three directions at $\vect{x}$},
+      title style={yshift=1.5ex},
+      clip=false,
+    ]
+      \begin{scope}
+        \clip (axis cs:-0.5,-0.7) rectangle (axis cs:2.9,2.0);
+        \draw[gray!60] (axis cs:0,0) ellipse [x radius=1, y radius=0.577];
+        \draw[gray!60, thick] (axis cs:0,0)
+          ellipse [x radius=1.732, y radius=1];
+        \draw[gray!60] (axis cs:0,0) ellipse [x radius=2.449, y radius=1.414];
+      \end{scope}
+      \foreach \yy/\lab in {0.577/1, 1/3, 1.414/6} {
+        \edef\temp{\noexpand\node[font=\noexpand\scriptsize,
+          gray!60!black, anchor=south west, inner sep=1pt]
+          at (axis cs:0.03,\yy) {$f{=}\lab$};}
+        \temp
+      }
+      % point x = (1.2247, 0.7071) on f = 3; unit gradient (0.5, 0.866)
+      \coordinate (P) at (axis cs:1.2247,0.7071);
+      \draw[->, very thick, upc]
+        (P) -- (axis cs:1.6747,1.4865)
+        node[anchor=south, font=\footnotesize, align=center]
+          {$\nabla f$\\[-2pt] fastest increase};
+      \draw[->, very thick, downc]
+        (P) -- (axis cs:0.7747,-0.0723)
+        node[anchor=north, font=\footnotesize, align=center,
+          fill=white, inner sep=1pt, yshift=-1pt]
+          {$-\nabla f$\\[-2pt] fastest decrease};
+      \draw[->, very thick, flatc]
+        (P) -- (axis cs:0.4453,1.1571);
+      \draw[->, very thick, flatc]
+        (P) -- (axis cs:2.0041,0.2571)
+        node[anchor=south west, font=\footnotesize, align=left,
+          fill=white, inner sep=1pt, yshift=2pt]
+          {no change\\[-2pt] (level curve)};
+      % right-angle mark between gradient and tangent
+      \draw[gray!50!black]
+        (axis cs:1.0948,0.7821) -- (axis cs:1.1698,0.9120)
+        -- (axis cs:1.2997,0.8370);
+      \fill (P) circle[radius=1.6pt];
+      \node[anchor=east, font=\footnotesize, inner sep=1pt,
+        xshift=-3pt] at (P) {$\vect{x}$};
+    \end{axis}
+    \begin{axis}[
+      at={(ct.outer north east)}, anchor=outer north west, xshift=0.6cm,
+      width=0.47\textwidth, height=0.36\textwidth,
+      axis lines=middle, axis on top,
+      xmin=0, xmax=7.1, ymin=-6.2, ymax=6.8,
+      xlabel={$\alpha$}, x label style={anchor=west},
+      ylabel={rate $\nabla f^\top \vect{u}$},
+      y label style={anchor=south},
+      xtick={1.5708,3.1416,4.7124,6.2832},
+      xticklabels={$\frac{\pi}{2}$, $\pi$, $\frac{3\pi}{2}$, $2\pi$},
+      ytick={-4.899,4.899},
+      yticklabels={$-\|\nabla f\|$, $\|\nabla f\|$},
+      tick label style={font=\footnotesize},
+      xticklabel style={fill=white, inner sep=1pt},
+      title={(b) rate of change vs.\ angle},
+      title style={yshift=1.5ex},
+    ]
+      \addplot[dashed, gray, domain=0:6.2832] {4.899};
+      \addplot[dashed, gray, domain=0:6.2832] {-4.899};
+      \addplot[very thick, black!70, domain=0:6.2832, samples=100]
+        {4.899*cos(deg(x))};
+      \addplot[only marks, mark=*, mark size=2.4pt, orange!85!black]
+        coordinates {(0,4.899) (6.2832,4.899)};
+      \addplot[only marks, mark=*, mark size=2.4pt, blue!60!black]
+        coordinates {(3.1416,-4.899)};
+      \addplot[only marks, mark=*, mark size=2.4pt, green!45!black]
+        coordinates {(1.5708,0) (4.7124,0)};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{The direction of steepest ascent for
+    $f(x_1, x_2) = x_1^2 + 3x_2^2$ at $\vect{x} = (1.22, 0.71)$, a point on
+    the level curve $f = 3$. (a) Moving along $\nabla f$ (orange) increases
+    $f$ fastest, moving along $-\nabla f$ (blue) decreases it fastest, and
+    moving along the level curve (green), at right angles to the gradient,
+    leaves $f$ unchanged to first order. (b) The rate of change
+    $\|\nabla f\| \cos \alpha$ in a unit direction at angle $\alpha$ from
+    the gradient, with $\|\nabla f\| = \sqrt{24} \approx 4.9$: largest at
+    $\alpha = 0$, smallest at $\alpha = \pi$, zero at $\alpha = \pi/2$ and
+    $3\pi/2$.}
+  \label{fig:ch02-steepest}
+\end{figure}
+
 \Cref{fig:ch02-gradient} draws the level curves of
 $x_1^2 + 3x_2^2$, which are ellipses, with gradient arrows crossing them at
 right angles and pointing uphill. Gradient descent, the subject of
