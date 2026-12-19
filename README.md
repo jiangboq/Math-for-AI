@@ -44,7 +44,8 @@ To build only the chapter you are drafting, uncomment the `\includeonly{...}` li
 ├── preamble.tex        # Packages, theorem environments, notation macros
 ├── references.bib      # Bibliography
 ├── Makefile            # latexmk wrappers
-├── LICENSE             # MIT License
+├── LICENSE-BOOK        # CC BY 4.0 (book text, figures, PDF)
+├── LICENSE-CODE        # MIT License (code examples, build files)
 ├── frontmatter/        # Preface and notation
 ├── assets/             # Shared images (on \graphicspath)
 └── chapters/
@@ -54,6 +55,11 @@ To build only the chapter you are drafting, uncomment the `\includeonly{...}` li
 
 ## License
 
-This book is open source and free to use under the [MIT License](LICENSE). That covers the text, figures, and code examples: you may use, copy, modify, and redistribute them for any purpose, as long as the copyright notice is kept.
+The book and its code are licensed separately:
+
+- **The book**, meaning the text, math, figures, the LaTeX source of the text, and the compiled `main.pdf`, is licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](LICENSE-BOOK). You may share and adapt it for any purpose, including commercially, as long as you give appropriate credit, link to the license, and indicate if changes were made.
+- **The code**, meaning every code example in the book (whether copied from the PDF or from the source) and the build files (`Makefile`, `preamble.tex`), is licensed under the [MIT License](LICENSE-CODE). You may use it in your own projects, including commercial ones, as long as the copyright notice is kept.
+
+Versions published before this change were released entirely under the MIT License; those copies remain available under MIT.
 
 Copyright © 2026 Jiangbo Qiu.
